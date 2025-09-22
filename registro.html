@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro - UniRappi</title>
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div class="header">UTCRappi</div>
+
+<div class="container">
+    <h1>Registrar Usuario</h1>
+    <div class="form">
+        <input type="text" id="matricula" placeholder="Matrícula">
+        <input type="password" id="contrasena" placeholder="Contraseña">
+        <button onclick="guardarUsuario()">Guardar</button>
+    </div>
+    <p id="mensaje" class="mensaje"></p>
+</div>
+
+<script>
+function guardarUsuario() {
+    const matricula = document.getElementById('matricula').value;
+    const contrasena = document.getElementById('contrasena').value;
+
+    if (matricula === "" || contrasena === "") {
+        document.getElementById('mensaje').textContent = "Debes llenar todos los campos.";
+        return;
+    }
+
+    const usuario = { matricula, contrasena };
+    localStorage.setItem('usuario', JSON.stringify(usuario));
+    alert("¡Registro exitoso!");
+    window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

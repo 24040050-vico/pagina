@@ -1,0 +1,218 @@
+/* ===================== 
+   ESTILO GLOBAL
+===================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff; /* Fondo blanco en TODAS las páginas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* =====================
+   ENCABEZADO
+===================== */
+.header, .logo {
+    width: 100%;
+    background: #1b4332;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+/* =====================
+   CONTENEDOR PRINCIPAL
+===================== */
+.container {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 550px;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =====================
+   CABECERAS
+===================== */
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #1b4332;
+}
+
+/* =====================
+   MENSAJES
+===================== */
+.mensaje {
+    color: #e63946;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* =====================
+   LINKS
+===================== */
+a {
+    color: #2d6a4f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =====================
+   INPUTS
+===================== */
+input[type="text"], input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    margin: 12px 0;
+    border: 2px solid #95d5b2;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    outline: none;
+    border-color: #1b4332;
+    box-shadow: 0 0 8px rgba(29,53,87,0.3);
+}
+
+/* =====================
+   BOTONES GENERALES
+===================== */
+button, .cafeteria-btn, .menu-item {
+    background-color: #2d6a4f;
+    color: #fff;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin: 5px; /* 🔹 SEPARACIÓN ENTRE BOTONES */
+    width: 100%; /* 🔹 OCUPAN TODO EL ANCHO DISPONIBLE */
+    max-width: 300px; /* 🔹 PARA QUE NO SE VEA EXAGERADO */
+}
+
+button:hover, .cafeteria-btn:hover, .menu-item:hover {
+    background-color: #40916c;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    transform: scale(1.05); /* 🔹 EFECTO DINÁMICO */
+}
+
+/* =====================
+   BOTONES SECUNDARIOS
+===================== */
+.btn-secundario {
+    background-color: #74c69d;
+    color: #fff;
+}
+
+.btn-secundario:hover {
+    background-color: #95d5b2;
+}
+
+/* =====================
+   CAFETERÍAS
+===================== */
+.cafeterias-container {
+    display: flex;
+    flex-direction: column; /* 🔹 EN FILA HACIA ABAJO */
+    align-items: center;    /* 🔹 CENTRADOS */
+    gap: 15px;              /* 🔹 SEPARACIÓN ENTRE BOTONES */
+    margin-top: 30px;
+    width: 100%;
+}
+
+/* =====================
+   MENÚS
+===================== */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 30px;
+    align-items: center; /* CENTRADO BOTONES */
+}
+
+.menu-item {
+    width: 100%;
+    text-align: center;
+    margin: 5px 0; /* 🔹 SEPARACIÓN VERTICAL */
+}
+
+/* =====================
+   ACCIONES MENÚ (carrito/volver)
+===================== */
+.menu-actions {
+    display: flex;
+    flex-wrap: wrap; /* 🔹 EVITA QUE SE EMPALMEN */
+    justify-content: center;
+    gap: 15px; /* 🔹 MÁS ESPACIO ENTRE BOTONES */
+    margin-top: 20px;
+}
+
+/* =====================
+   TOP BUTTONS (carrito/volver)
+===================== */
+.top-btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    input[type="text"], input[type="password"], button, .cafeteria-btn {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+    .cafeteria-btn {
+        min-width: 120px;
+    }
+}

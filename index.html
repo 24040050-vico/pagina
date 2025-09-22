@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio de Sesión - UniRappi</title>
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div class="container">
+<div class="header">UTCRappi</div>
+
+    <h1>UniRappi</h1>
+    <div class="form">
+        <input type="text" id="matricula" placeholder="Matrícula">
+        <input type="password" id="contrasena" placeholder="Contraseña">
+        <button onclick="iniciarSesion()">Iniciar Sesión</button>
+        <p>¿No tienes cuenta? <a href="registro.html">Registrar</a></p>
+    </div>
+    <p id="mensaje" class="mensaje"></p>
+</div>
+
+<script>
+function iniciarSesion() {
+    const matricula = document.getElementById('matricula').value;
+    const contrasena = document.getElementById('contrasena').value;
+    const usuarioGuardado = JSON.parse(localStorage.getItem('usuario'));
+
+    if (!usuarioGuardado) {
+        document.getElementById('mensaje').textContent = "No hay usuarios registrados. Por favor, regístrate.";
+        return;
+    }
+
+    if (matricula === usuarioGuardado.matricula && contrasena === usuarioGuardado.contrasena) {
+        // Redirige a cafeterías
+        window.location.href = "cafeterias.html";
+    } else {
+        document.getElementById('mensaje').textContent = "Matrícula o contraseña incorrecta.";
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú Postres - UTCRappi</title>
+<link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+<header>
+    <h2 class="logo">UTCRappi</h2>
+    <div class="nav-right">
+        <button class="top-btn carrito" onclick="location.href='carrito.html'">Ver Carrito</button>
+        <button class="top-btn volver" onclick="location.href='../cafeterias.html'">Volver a Cafeterías</button>
+    </div>
+</header>
+
+<main>
+    <h1>Menú Postres</h1>
+    <div class="menu-container">
+        <button class="menu-item" onclick="agregarAlCarrito('Pastel de chocolate', 30)">Pastel de chocolate - $30</button>
+        <button class="menu-item" onclick="agregarAlCarrito('Gelatina', 15)">Gelatina - $15</button>
+        <button class="menu-item" onclick="agregarAlCarrito('Pay de limón', 28)">Pay de limón - $28</button>
+        <button class="menu-item" onclick="agregarAlCarrito('Galletas', 12)">Galletas - $12</button>
+        <button class="menu-item" onclick="agregarAlCarrito('Helado', 25)">Helado - $25</button>
+    </div>
+</main>
+
+<script>
+function agregarAlCarrito(nombre, precio) {
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    carrito.push({nombre, precio});
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    alert(nombre + " agregado al carrito!");
+}
+</script>
+</body>
+</html>
